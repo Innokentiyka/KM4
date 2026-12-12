@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12292b">
+  <meta name="description" content="КМ‑4 по английскому языку. Лексика, перевод и грамматика из Units 10–11.">
+  <title>КМ‑4 · Тренажёр по английскому</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="translations.js"></script>
+  <script defer src="quiz.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="./index.html" aria-label="КМ‑4, главная">
+        <span class="brand-icon" aria-hidden="true">EN</span><span><strong>КМ‑4</strong><small>Английский язык</small></span>
+      </a>
+      <div class="sidebar-body">
+        <div class="variant-heading"><h2>Варианты</h2><span>Units 10–11</span></div>
+        <nav class="variants" id="variants" aria-label="Вариант контрольной"></nav>
+        <button class="theory-link" type="button" id="open-theory"><span class="book-icon" aria-hidden="true"></span>Памятка по грамматике</button>
+      </div>
+      <section class="variant-progress" aria-label="Результат по варианту">
+        <div class="progress-heading"><span id="variant-progress-label">Вариант I</span><strong id="variant-count">0 / 44</strong></div>
+        <progress id="variant-progress" max="44" value="0" aria-label="Проверено заданий в варианте"></progress>
+        <div class="result-line"><span id="good-count">0 верно</span><span id="missed-count">0 к повтору</span></div>
+        <button id="review" class="review" type="button" disabled>Повторить ошибки</button>
+      </section>
+    </aside>
+
+    <main class="main">
+      <header class="page-heading">
+        <div class="eyebrow">UNITS 10–11 <span></span> ELEMENTARY</div>
+        <h1>Тренажёр КМ‑4</h1>
+        <p>Лексика, перевод и грамматика по шести вариантам.</p>
+      </header>
+
+      <nav class="sections" id="sections" aria-label="Разделы варианта"></nav>
+      <div class="exercise-heading">
+        <div><span class="active-variant" id="active-variant">Вариант I</span><span class="step-label" id="step-label"></span></div>
+        <button class="text-button" id="open-list" type="button"><span class="grid-icon" aria-hidden="true"></span>Все задания</button>
+      </div>
+      <div id="review-banner" class="review-banner" hidden>
+        <span>Повторение ошибок</span><button id="exit-review" type="button" class="text-button">Вернуться к варианту</button>
+      </div>
+
+      <article class="exercise" id="exercise" aria-label="Текущее задание"></article>
+      <footer class="exercise-footer">
+        <button type="button" class="secondary" id="previous">Назад</button>
+        <div class="section-meter"><progress id="section-progress" max="30" value="0" aria-label="Проверено заданий в разделе"></progress><span id="section-count"></span></div>
+        <button type="button" class="secondary next" id="next">Следующее</button>
+      </footer>
+      <noscript>Включите JavaScript в браузере, чтобы открыть задания.</noscript>
+    </main>
+  </div>
+
+  <dialog id="task-list" aria-labelledby="list-title">
+    <div class="dialog-heading"><h2 id="list-title">Все задания</h2><form method="dialog"><button class="close" aria-label="Закрыть">×</button></form></div>
+    <div id="list-content" class="list-content"></div>
+    <div class="legend"><span class="correct">Верно</span><span class="incorrect">К повтору</span><span>Без оценки</span></div>
+  </dialog>
+
+  <dialog id="theory" aria-labelledby="theory-title">
+    <div class="dialog-heading"><h2 id="theory-title">Памятка по грамматике</h2><form method="dialog"><button class="close" aria-label="Закрыть">×</button></form></div>
+    <div class="theory-content">
+      <h3>Unit 10 · Две роли формы на -ing</h3>
+      <p><b>Герундий</b> называет действие. Ищите его на месте подлежащего, дополнения или после предлога. <i lang="en">Using electricity is useful. By using a generator …</i></p>
+      <p><b>Participle I</b> характеризует предмет или сопровождает основное действие. <i lang="en">While absorbing energy, an electron jumps …</i> Поглощает энергию и переходит на новый уровень один электрон.</p>
+      <p><b>Независимый оборот</b> имеет собственное подлежащее. <i lang="en">… their life being only 30 minutes.</i> Переведите его отдельной частью предложения.</p>
+      <h3>Unit 11 · Как перевести подлежащее</h3>
+      <p><b>Формальное it</b> вводит оценку или сообщение. <i lang="en">It is evident that …</i> → «Очевидно, что …».</p>
+      <p><b>Обобщённые one, we, you, they</b> часто передаются безлично или неопределённо-лично. <i lang="en">One should … They say that …</i> → «Следует … Говорят, что …». Если местоимение обозначает конкретных людей, сохраните его смысл.</p>
+    </div>
+  </dialog>
+</body>
+</html>
