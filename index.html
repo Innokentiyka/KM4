@@ -10,6 +10,7 @@
   <script defer src="translations.js"></script>
   <script defer src="quiz.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="flashcards.js"></script>
 </head>
 <body>
   <div class="layout">
@@ -17,12 +18,16 @@
       <a class="brand" href="./index.html" aria-label="КМ‑4, главная">
         <span class="brand-icon" aria-hidden="true">EN</span><span><strong>КМ‑4</strong><small>Английский язык</small></span>
       </a>
-      <div class="sidebar-body">
+      <nav class="mode-nav" aria-label="Режим тренажёра">
+        <button class="mode-button" id="mode-exercises" type="button" aria-pressed="true" aria-controls="exercises-view">Задания</button>
+        <button class="mode-button" id="mode-flashcards" type="button" aria-pressed="false" aria-controls="flashcards-view">Карточки</button>
+      </nav>
+      <div class="sidebar-body" id="variant-controls">
         <div class="variant-heading"><h2>Варианты</h2><span>Units 10–11</span></div>
         <nav class="variants" id="variants" aria-label="Вариант контрольной"></nav>
         <button class="theory-link" type="button" id="open-theory"><span class="book-icon" aria-hidden="true"></span>Памятка по грамматике</button>
       </div>
-      <section class="variant-progress" aria-label="Результат по варианту">
+      <section class="variant-progress" id="variant-results" aria-label="Результат по варианту">
         <div class="progress-heading"><span id="variant-progress-label">Вариант I</span><strong id="variant-count">0 / 44</strong></div>
         <progress id="variant-progress" max="44" value="0" aria-label="Проверено заданий в варианте"></progress>
         <div class="result-line"><span id="good-count">0 верно</span><span id="missed-count">0 к повтору</span></div>
@@ -31,27 +36,75 @@
     </aside>
 
     <main class="main">
-      <header class="page-heading">
-        <div class="eyebrow">UNITS 10–11 <span></span> ELEMENTARY</div>
-        <h1>Тренажёр КМ‑4</h1>
-        <p>Лексика, перевод и грамматика по шести вариантам.</p>
-      </header>
+      <div id="exercises-view">
+        <header class="page-heading">
+          <div class="eyebrow">UNITS 10–11 <span></span> ELEMENTARY</div>
+          <h1>Тренажёр КМ‑4</h1>
+          <p>Лексика, перевод и грамматика по шести вариантам.</p>
+        </header>
 
-      <nav class="sections" id="sections" aria-label="Разделы варианта"></nav>
-      <div class="exercise-heading">
-        <div><span class="active-variant" id="active-variant">Вариант I</span><span class="step-label" id="step-label"></span></div>
-        <button class="text-button" id="open-list" type="button"><span class="grid-icon" aria-hidden="true"></span>Все задания</button>
-      </div>
-      <div id="review-banner" class="review-banner" hidden>
-        <span>Повторение ошибок</span><button id="exit-review" type="button" class="text-button">Вернуться к варианту</button>
+        <nav class="sections" id="sections" aria-label="Разделы варианта"></nav>
+        <div class="exercise-heading">
+          <div><span class="active-variant" id="active-variant">Вариант I</span><span class="step-label" id="step-label"></span></div>
+          <button class="text-button" id="open-list" type="button"><span class="grid-icon" aria-hidden="true"></span>Все задания</button>
+        </div>
+        <div id="review-banner" class="review-banner" hidden>
+          <span>Повторение ошибок</span><button id="exit-review" type="button" class="text-button">Вернуться к варианту</button>
+        </div>
+
+        <article class="exercise" id="exercise" aria-label="Текущее задание"></article>
+        <footer class="exercise-footer">
+          <button type="button" class="secondary" id="previous">Назад</button>
+          <div class="section-meter"><progress id="section-progress" max="30" value="0" aria-label="Проверено заданий в разделе"></progress><span id="section-count"></span></div>
+          <button type="button" class="secondary next" id="next">Следующее</button>
+        </footer>
       </div>
 
-      <article class="exercise" id="exercise" aria-label="Текущее задание"></article>
-      <footer class="exercise-footer">
-        <button type="button" class="secondary" id="previous">Назад</button>
-        <div class="section-meter"><progress id="section-progress" max="30" value="0" aria-label="Проверено заданий в разделе"></progress><span id="section-count"></span></div>
-        <button type="button" class="secondary next" id="next">Следующее</button>
-      </footer>
+      <div id="flashcards-view" hidden>
+        <header class="page-heading">
+          <div class="eyebrow">UNITS 10–11 <span></span> ЛЕКСИКА</div>
+          <h1>Карточки КМ‑4</h1>
+          <p>Слова из всех шести вариантов в случайном порядке.</p>
+        </header>
+        <div class="exercise-heading">
+          <div><span class="active-variant" id="flash-round-label"></span><span class="step-label" id="flash-position"></span></div>
+          <button class="text-button" id="flash-restart" type="button">Новый раунд</button>
+        </div>
+        <article class="exercise" id="flash-card" aria-labelledby="flash-word">
+          <div class="question-block words">
+            <p class="cue">Вспомните перевод</p>
+            <h2 class="question" id="flash-word" tabindex="-1" lang="en"></h2>
+          </div>
+          <div class="answer-form">
+            <button class="secondary" id="flash-reveal" type="button" aria-expanded="false" aria-controls="flash-translation">Показать перевод</button>
+            <div class="feedback flash-translation" id="flash-translation" hidden>
+              <strong class="feedback-title">Возможные переводы</strong>
+              <p id="flash-meaning"></p>
+            </div>
+            <div class="actions flash-grade" role="group" aria-label="Оцените свой ответ">
+              <button class="primary" id="flash-known" type="button">Ответил</button>
+              <button class="secondary" id="flash-missed" type="button">Не ответил</button>
+            </div>
+          </div>
+        </article>
+
+        <section class="exercise flash-summary" id="flash-summary" aria-labelledby="flash-result-title" hidden>
+          <div class="question-block">
+            <h2 class="question" id="flash-result-title" tabindex="-1">Раунд завершён</h2>
+          </div>
+          <div class="answer-form">
+            <p id="flash-result"></p>
+            <div class="actions">
+              <button class="primary" id="flash-practice-missed" type="button">Повторить неотвеченные</button>
+              <button class="secondary" id="flash-practice-all" type="button">Начать заново со всех слов</button>
+            </div>
+          </div>
+        </section>
+        <div class="flash-meter">
+          <progress id="flash-progress" max="1" value="0" aria-label="Отмечено карточек в раунде"></progress>
+          <div><span id="flash-count-known"></span><span id="flash-count-missed"></span></div>
+        </div>
+      </div>
       <noscript>Включите JavaScript в браузере, чтобы открыть задания.</noscript>
     </main>
   </div>

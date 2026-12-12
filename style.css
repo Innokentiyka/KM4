@@ -29,7 +29,11 @@ button:focus-visible, a:focus-visible, textarea:focus-visible, input:focus-visib
 .brand strong, .brand small { display: block; }
 .brand strong { font-size: 1.45rem; line-height: 1.14; }
 .brand small { color: #adc3bd; font-size: .83rem; margin-top: 2px; }
-.sidebar-body { margin-top: 60px; }
+.mode-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 31px; padding: 4px; border: 1px solid #405a57; border-radius: 10px; background: #0c2122; }
+.mode-button { min-height: 38px; padding: 4px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #c6dcd3; font-weight: 700; font-size: .88rem; }
+.mode-button:hover { background: #254442; }
+.mode-button[aria-pressed='true'] { border-color: #5e8177; background: #2d4b46; color: #ecf9f0; }
+.sidebar-body { margin-top: 33px; }
 .variant-heading { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 13px; }
 .variant-heading h2 { font-size: 1rem; margin: 0; }
 .variant-heading span { font-size: .77rem; color: #adc3bd; }
@@ -117,6 +121,11 @@ textarea.answer-input { min-height: 88px; resize: vertical; }
 .next { background: #d8eddf; border-color: #c1dacb; }
 .empty-state { padding: 40px; }
 .empty-state h2 { margin-top: 0; }
+.flash-translation { margin-top: 12px; }
+.flash-grade { border-top: 1px solid var(--line); margin-top: 19px; padding-top: 17px; }
+.flash-summary .answer-form > p { margin: 0; }
+.flash-meter { margin: 17px 0 0; }
+.flash-meter > div { display: flex; justify-content: space-between; gap: 12px; margin-top: 7px; color: var(--muted); font-size: .89rem; }
 
 dialog { width: min(calc(100% - 28px), 620px); max-height: 86vh; padding: 22px; border: 1px solid #abbfb4; border-radius: 16px; color: var(--ink); background: white; box-shadow: 0 24px 60px #081c2650; }
 dialog::backdrop { background: #10252794; }
@@ -146,6 +155,7 @@ dialog::backdrop { background: #10252794; }
   .layout { display: block; }
   .sidebar { padding: 16px; }
   .brand-icon { width: 40px; height: 40px; }
+  .mode-nav { margin-top: 13px; }
   .sidebar-body { margin-top: 17px; padding-bottom: 14px; }
   .variant-heading { margin-bottom: 7px; }
   .variants { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
